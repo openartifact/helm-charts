@@ -44,6 +44,21 @@ Schema migrations run at startup under a Postgres advisory lock
 waits up to `database.connectTimeout` (default `60s`) for the database at startup;
 `database.waitForDatabase=false` makes it fail at once.
 
+## Upgrading to 0.24.0 (OpenArtifact 0.27.0)
+
+- Docker clients now get a Bearer challenge at `/v2/` pointing at `<public origin>/v2/token`.
+  If you customized `ingress` paths or Gateway routes, route all of `/v2/`, including `/v2/token`,
+  to OpenArtifact, and keep the public `Host` and trusted `X-Forwarded-*` headers intact or set
+  `baseUrl`. Anonymous pulls of public repositories work without login.
+- The AI defaults changed to model `gpt-6-luna` and `ai.maxTokens` 4096 (was `gpt-4o-mini` and 1024).
+  Pin the old values through `extraEnv` if you rely on them.
+- New settings have no chart values; set them with `extraEnv`: `OPENARTIFACT_PROXY_UPSTREAM_ENV_PROXY`
+  (proxy repositories use `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`, default false). `workers.proxyUpstreamStallTimeout`
+  is now applied; it was always 60s before.
+- `storage.type=github-actions` is accepted for ephemeral CI; see the storage table.
+- Migration 034 (raw proxy `retain_cached_files`) runs on start; it is additive. See the
+  [upgrade notes](https://github.com/openartifact/openartifact/blob/v0.27.0/docs/getting-started/upgrading.md#0270).
+
 ## Upgrading to 0.23.0 (OpenArtifact 0.26.0)
 
 - Rename any repository named `cran`, `gitlfs`, `p2`, `pub` or `swift` before you upgrade:
@@ -359,6 +374,7 @@ Also new in 0.15, all handled by this chart version:
 | `s3`, `garage`, `seaweedfs` | `storage.bucket`, `storage.region`, `storage.endpoint` for non-AWS | `accessKey`/`secretKey`, or the AWS credential chain (IRSA, Pod Identity) |
 | `gcs` | `storage.gcs.bucket` | `gcsHmacKey`/`gcsHmacSecret` |
 | `azure` | `storage.azure.accountName`, `.containerName` | `azureAccountKey` |
+| `github-actions` | none rendered; set `STORAGE_PATH`, `STORAGE_OPTIONS`, `ACTIONS_RESULTS_URL` and `ACTIONS_RUNTIME_TOKEN_FILE` with `extraEnv` (ephemeral CI only) | runner-provided Actions runtime token, not a chart secret |
 | `oci` | `storage.endpoint`, `storage.stagingPath` + `storage.staging.persistence.enabled` | `ociUsername`/`ociPassword` |
 
 `s3`, `azure` and `oci` spool every blob to disk while verifying it: `storage.spoolPath` points that

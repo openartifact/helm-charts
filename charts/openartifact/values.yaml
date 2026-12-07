@@ -379,7 +379,8 @@ cnpg:
   extraSpec: {}
 
 storage:
-  # -- Blob backend: filesystem | s3 | garage | seaweedfs | gcs | azure | oci.
+  # -- Blob backend: filesystem | s3 | garage | seaweedfs | gcs | azure | oci | github-actions.
+  # github-actions is for ephemeral CI: set STORAGE_PATH, STORAGE_OPTIONS and ACTIONS_RESULTS_URL / ACTIONS_RUNTIME_TOKEN_FILE through extraEnv.
   type: filesystem
   # -- Filesystem path (filesystem backend).
   path: /var/lib/artifacts
