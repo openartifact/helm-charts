@@ -44,6 +44,12 @@ Schema migrations run at startup under a Postgres advisory lock
 waits up to `database.connectTimeout` (default `60s`) for the database at startup;
 `database.waitForDatabase=false` makes it fail at once.
 
+## Upgrading to 0.25.0 (OpenArtifact 0.28.0)
+
+- Nothing to do: no migrations, no changed defaults and no chart template changes.
+- For the `github-actions` storage backend, the new `flushTimeout` storage option (default `2m`) goes into `STORAGE_OPTIONS` through `extraEnv`.
+  See the [upgrade notes](https://github.com/openartifact/openartifact/blob/v0.28.0/docs/getting-started/upgrading.md#0280).
+
 ## Upgrading to 0.24.0 (OpenArtifact 0.27.0)
 
 - Docker clients now get a Bearer challenge at `/v2/` pointing at `<public origin>/v2/token`.
