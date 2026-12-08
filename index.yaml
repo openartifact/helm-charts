@@ -4,6 +4,56 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: Default image OpenArtifact 0.28.0, with faster GitHub Actions cache reads and a flushTimeout storage option for the github-actions backend, client setup over REST (oa setup), oa promote --dry-run, revocable CI tokens and the setup-oa GitHub Action.
+        - kind: fixed
+          description: OpenArtifact 0.28.0 treats an upstream 429 as an outage so proxy repositories serve a stale copy, and fixes large Docker layer promotion on S3 backends whose copy ETag differs (RustFS). No migrations and no changed defaults. Chart templates unchanged.
+      artifacthub.io/images: |
+        - name: openartifact
+          image: ghcr.io/openartifact/openartifact:0.28.0
+          platforms:
+            - linux/amd64
+            - linux/arm64
+        - name: otel-collector
+          image: otel/opentelemetry-collector-contrib:0.165.0
+          platforms:
+            - linux/amd64
+            - linux/arm64
+      artifacthub.io/license: AGPL-3.0-or-later
+      artifacthub.io/signKey: |
+        fingerprint: 2CB218184F573BAAFC532E84D4DE9B5D6FDD2ACD
+        url: https://openartifact.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 0.28.0
+    created: "2026-12-08T02:47:35.152060384Z"
+    description: 'Self-hosted artifact repository for many package formats: Maven,
+      npm, PyPI, Docker/OCI, Hugging Face, Helm, Debian, RPM, Go, Cargo, NuGet, RubyGems,
+      Conda, Conan, Ivy, sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods,
+      Pub, CRAN, Git LFS, Eclipse p2 and raw.'
+    digest: fa9b23550b4e170cdcfba75f6e31948e3657c22cfe1544fc9a6d0545a9da7497
+    home: https://github.com/openartifact/openartifact
+    icon: https://raw.githubusercontent.com/openartifact/openartifact/main/docs/assets/logo.png
+    keywords:
+    - artifact-repository
+    - maven
+    - npm
+    - pypi
+    - oci
+    - registry
+    kubeVersion: '>=1.29.0-0'
+    maintainers:
+    - name: The OpenArtifact Authors
+      url: https://github.com/openartifact
+    name: openartifact
+    sources:
+    - https://github.com/openartifact/openartifact
+    - https://github.com/openartifact/helm-charts
+    type: application
+    urls:
+    - https://github.com/openartifact/helm-charts/releases/download/openartifact-0.25.0/openartifact-0.25.0.tgz
+    version: 0.25.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Default image OpenArtifact 0.27.0, with a Docker registry token flow (anonymous public pulls), the github-actions storage backend for ephemeral CI, repository names with dots, MCP copy_artifacts and move_artifacts, and more lockfile formats in oa check.
         - kind: added
           description: storage.type accepts github-actions. The chart renders only STORAGE_BACKEND for it; set STORAGE_PATH, STORAGE_OPTIONS and the ACTIONS_* variables with extraEnv.
@@ -1839,4 +1889,4 @@ entries:
     urls:
     - https://github.com/openartifact/helm-charts/releases/download/openartifact-0.1.0/openartifact-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-07T16:44:32.179732913Z"
+generated: "2026-12-08T02:47:35.152340666Z"
