@@ -10,8 +10,8 @@ description: >-
   sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods, Pub, CRAN, Git LFS, Eclipse p2
   and raw.
 type: application
-version: 0.24.0
-appVersion: "0.27.0"
+version: 0.25.0
+appVersion: "0.28.0"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/openartifact/openartifact
 icon: https://raw.githubusercontent.com/openartifact/openartifact/main/docs/assets/logo.png
@@ -32,19 +32,15 @@ annotations:
   artifacthub.io/license: AGPL-3.0-or-later
   artifacthub.io/changes: |
     - kind: added
-      description: Default image OpenArtifact 0.27.0, with a Docker registry token flow (anonymous public pulls), the github-actions storage backend for ephemeral CI, repository names with dots, MCP copy_artifacts and move_artifacts, and more lockfile formats in oa check.
-    - kind: added
-      description: storage.type accepts github-actions. The chart renders only STORAGE_BACKEND for it; set STORAGE_PATH, STORAGE_OPTIONS and the ACTIONS_* variables with extraEnv.
-    - kind: changed
-      description: OpenArtifact 0.27.0 answers /v2/ with a Bearer challenge pointing at /v2/token. Ingress or Gateway routes must send all of /v2/, including /v2/token, to OpenArtifact; set baseUrl behind a reverse proxy.
-    - kind: changed
-      description: OpenArtifact 0.27.0 changes the AI defaults to model gpt-6-luna and ai.maxTokens 4096, applies workers.proxyUpstreamStallTimeout, and adds OPENARTIFACT_PROXY_UPSTREAM_ENV_PROXY. Migration 034 runs on start; additive.
+      description: Default image OpenArtifact 0.28.0, with faster GitHub Actions cache reads and a flushTimeout storage option for the github-actions backend, client setup over REST (oa setup), oa promote --dry-run, revocable CI tokens and the setup-oa GitHub Action.
+    - kind: fixed
+      description: OpenArtifact 0.28.0 treats an upstream 429 as an outage so proxy repositories serve a stale copy, and fixes large Docker layer promotion on S3 backends whose copy ETag differs (RustFS). No migrations and no changed defaults. Chart templates unchanged.
   artifacthub.io/signKey: |
     fingerprint: 2CB218184F573BAAFC532E84D4DE9B5D6FDD2ACD
     url: https://openartifact.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/images: |
     - name: openartifact
-      image: ghcr.io/openartifact/openartifact:0.27.0
+      image: ghcr.io/openartifact/openartifact:0.28.0
       platforms:
         - linux/amd64
         - linux/arm64
