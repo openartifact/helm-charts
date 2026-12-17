@@ -10,7 +10,7 @@ description: >-
   sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods, Pub, CRAN, Git LFS, Eclipse p2
   and raw.
 type: application
-version: 0.25.0
+version: 0.26.0
 appVersion: "0.28.0"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/openartifact/openartifact
@@ -31,6 +31,8 @@ maintainers:
 annotations:
   artifacthub.io/license: AGPL-3.0-or-later
   artifacthub.io/changes: |
+    - kind: added
+      description: osvMirror values for the local OSV mirror (enabled, baseUrl, ecosystems, interval, maxArchiveBytes) and a dedicated tempDir volume (emptyDir with sizeLimit, or a PVC), mounted in the pods that run the workers.
     - kind: added
       description: Default image OpenArtifact 0.28.0, with faster GitHub Actions cache reads and a flushTimeout storage option for the github-actions backend, client setup over REST (oa setup), oa promote --dry-run, revocable CI tokens and the setup-oa GitHub Action.
     - kind: fixed
