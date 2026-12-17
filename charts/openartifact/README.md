@@ -389,6 +389,13 @@ With `oci`, `storage.stagingPath` is mandatory and must be persistent (`storage.
 because relayed uploads and the relay signing key live there; with several replicas it needs
 `ReadWriteMany`.
 
+`osvMirror.enabled` turns on the local OSV vulnerability mirror (`baseUrl`, `ecosystems`, `interval`,
+`maxArchiveBytes`). It runs in the worker role, so with `worker.enabled` only the worker Deployment gets
+its settings and volume. An archive can reach `maxArchiveBytes` (2 GiB by default) and is unpacked on
+disk: set `osvMirror.tempDir.path` to mount a dedicated volume (`tempDir.sizeLimit`, or
+`tempDir.persistence`) instead of using `/tmp`, and size it above `maxArchiveBytes`. With several pods a
+persistent volume needs `ReadWriteMany`.
+
 `storage.credentials.existingSecret` is loaded with `envFrom`; its keys are the
 environment variable names (`STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY`, …).
 
