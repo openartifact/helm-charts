@@ -2,17 +2,13 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Local OSV mirror with its own volume; the worker Deployment runs the mirror.
+# Local OSV mirror with its own emptyDir volume. A single Deployment (no worker split), because the
+# split needs ReadWriteMany, which kind's local-path provisioner cannot bind.
 baseUrl: http://openartifact.local
 cnpg:
   enabled: true
   storage:
     size: 1Gi
-worker:
-  enabled: true
-persistence:
-  accessModes:
-    - ReadWriteMany
 osvMirror:
   enabled: true
   ecosystems:
