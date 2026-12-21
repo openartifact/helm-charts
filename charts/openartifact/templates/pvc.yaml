@@ -18,6 +18,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 {{- if and .Values.storage.spoolPath .Values.storage.spool.persistence.enabled (not .Values.storage.spool.persistence.existingClaim) }}
 {{- $claims = append $claims (dict "suffix" "spool" "p" .Values.storage.spool.persistence) }}
 {{- end }}
+{{- if and .Values.osvMirror.enabled .Values.osvMirror.tempDir.path .Values.osvMirror.tempDir.persistence.enabled (not .Values.osvMirror.tempDir.persistence.existingClaim) }}
+{{- $claims = append $claims (dict "suffix" "osv-mirror" "p" .Values.osvMirror.tempDir.persistence) }}
+{{- end }}
 {{- if and .Values.storage.stagingPath .Values.storage.staging.persistence.enabled (not .Values.storage.staging.persistence.existingClaim) }}
 {{- $claims = append $claims (dict "suffix" "staging" "p" .Values.storage.staging.persistence) }}
 {{- end }}

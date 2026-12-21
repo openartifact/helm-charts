@@ -10,8 +10,8 @@ description: >-
   sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods, Pub, CRAN, Git LFS, Eclipse p2
   and raw.
 type: application
-version: 0.25.0
-appVersion: "0.28.0"
+version: 0.26.0
+appVersion: "0.30.0"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/openartifact/openartifact
 icon: https://raw.githubusercontent.com/openartifact/openartifact/main/docs/assets/logo.png
@@ -32,20 +32,24 @@ annotations:
   artifacthub.io/license: AGPL-3.0-or-later
   artifacthub.io/changes: |
     - kind: added
-      description: Default image OpenArtifact 0.28.0, with faster GitHub Actions cache reads and a flushTimeout storage option for the github-actions backend, client setup over REST (oa setup), oa promote --dry-run, revocable CI tokens and the setup-oa GitHub Action.
-    - kind: fixed
-      description: OpenArtifact 0.28.0 treats an upstream 429 as an outage so proxy repositories serve a stale copy, and fixes large Docker layer promotion on S3 backends whose copy ETag differs (RustFS). No migrations and no changed defaults. Chart templates unchanged.
+      description: osvMirror values for the local OSV mirror (enabled, baseUrl, ecosystems, interval, maxArchiveBytes) and a dedicated tempDir volume (emptyDir with sizeLimit, or a PVC), mounted in the pods that run the workers.
+    - kind: added
+      description: Default image OpenArtifact 0.30.0 (includes 0.29.0), with selective forward-proxy routing (OPENARTIFACT_PROXY_UPSTREAM_PROXY_HOSTS), Maven dependents, per-version download counts, image scans and SBOMs on the version page, permission target editing in the UI, serving under a path prefix and metadata-only Maven findings.
+    - kind: changed
+      description: OpenArtifact 0.30.0 must not run beside an older version. Scale the release to zero and wait for its pods to go before upgrading. Migrations 035 to 041 run on start; additive.
+    - kind: security
+      description: OpenArtifact 0.30.0 is built with Go 1.27.5 and golang.org/x/net 0.65.0, and the Collector sidecar moves to otel/opentelemetry-collector-contrib 0.167.0 (digest-pinned), fixing CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053 in the default images.
   artifacthub.io/signKey: |
     fingerprint: 2CB218184F573BAAFC532E84D4DE9B5D6FDD2ACD
     url: https://openartifact.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/images: |
     - name: openartifact
-      image: ghcr.io/openartifact/openartifact:0.28.0
+      image: ghcr.io/openartifact/openartifact:0.30.0
       platforms:
         - linux/amd64
         - linux/arm64
     - name: otel-collector
-      image: otel/opentelemetry-collector-contrib:0.165.0
+      image: otel/opentelemetry-collector-contrib:0.167.0
       platforms:
         - linux/amd64
         - linux/arm64

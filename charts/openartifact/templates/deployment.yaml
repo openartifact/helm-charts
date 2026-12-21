@@ -314,6 +314,30 @@ spec:
             - name: STORAGE_SPOOL_PATH
               value: {{ . | quote }}
             {{- end }}
+            {{- if .Values.osvMirror.enabled }}
+            - name: OPENARTIFACT_OSV_MIRROR_ENABLED
+              value: "true"
+            {{- with .Values.osvMirror.baseUrl }}
+            - name: OPENARTIFACT_OSV_MIRROR_BASE_URL
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.osvMirror.ecosystems }}
+            - name: OPENARTIFACT_OSV_MIRROR_ECOSYSTEMS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with .Values.osvMirror.interval }}
+            - name: OPENARTIFACT_OSV_MIRROR_INTERVAL
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.osvMirror.maxArchiveBytes }}
+            - name: OPENARTIFACT_OSV_MIRROR_MAX_ARCHIVE_BYTES
+              value: {{ . | int64 | quote }}
+            {{- end }}
+            {{- if and .Values.osvMirror.tempDir.path (include "openartifact.runsOsvMirror" (dict "root" . "worker" $worker)) }}
+            - name: OPENARTIFACT_OSV_MIRROR_TEMP_DIR
+              value: {{ .Values.osvMirror.tempDir.path | quote }}
+            {{- end }}
+            {{- end }}
             {{- with .Values.storage.stagingPath }}
             - name: STORAGE_STAGING_PATH
               value: {{ . | quote }}
@@ -567,6 +591,10 @@ spec:
             - name: spool
               mountPath: {{ .Values.storage.spoolPath }}
             {{- end }}
+            {{- if and .Values.osvMirror.enabled .Values.osvMirror.tempDir.path (include "openartifact.runsOsvMirror" (dict "root" . "worker" $worker)) }}
+            - name: osv-mirror
+              mountPath: {{ .Values.osvMirror.tempDir.path }}
+            {{- end }}
             {{- if .Values.storage.stagingPath }}
             - name: staging
               mountPath: {{ .Values.storage.stagingPath }}
@@ -624,6 +652,20 @@ spec:
           {{- else }}
           emptyDir:
             {{- with .Values.storage.spool.sizeLimit }}
+            sizeLimit: {{ . }}
+            {{- else }}
+            {}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- if and .Values.osvMirror.enabled .Values.osvMirror.tempDir.path (include "openartifact.runsOsvMirror" (dict "root" . "worker" $worker)) }}
+        - name: osv-mirror
+          {{- if .Values.osvMirror.tempDir.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ .Values.osvMirror.tempDir.persistence.existingClaim | default (printf "%s-osv-mirror" $fullname) }}
+          {{- else }}
+          emptyDir:
+            {{- with .Values.osvMirror.tempDir.sizeLimit }}
             sizeLimit: {{ . }}
             {{- else }}
             {}

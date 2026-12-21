@@ -44,6 +44,21 @@ Schema migrations run at startup under a Postgres advisory lock
 waits up to `database.connectTimeout` (default `60s`) for the database at startup;
 `database.waitForDatabase=false` makes it fail at once.
 
+## Upgrading to 0.26.0 (OpenArtifact 0.30.0)
+
+- Do not let an old pod run beside a new one: an old process can spoil scan results. Scale the
+  release to zero first (`kubectl scale deployment -l app.kubernetes.io/instance=<release> --replicas=0`),
+  wait until its pods are gone, then `helm upgrade`. A `Recreate` strategy is not enough with
+  `worker.enabled`: it orders the pods of one Deployment only, so a new web pod can start while
+  an old worker still runs.
+- Migrations 035 to 041 run on start; they are additive and wait at most 5 s for a lock.
+- With a forward proxy, `OPENARTIFACT_PROXY_UPSTREAM_PROXY_HOSTS` (through `extraEnv`) limits it to
+  the listed hosts and fetches every other upstream directly.
+- The Collector sidecar image moves to `otel/opentelemetry-collector-contrib` 0.167.0, pinned by digest.
+- New `osvMirror` values; nothing changes while `osvMirror.enabled` is false.
+  See the upgrade notes for [0.29.0](https://github.com/openartifact/openartifact/blob/v0.30.0/docs/getting-started/upgrading.md#0290)
+  and [0.30.0](https://github.com/openartifact/openartifact/blob/v0.30.0/docs/getting-started/upgrading.md#0300).
+
 ## Upgrading to 0.25.0 (OpenArtifact 0.28.0)
 
 - Nothing to do: no migrations, no changed defaults and no chart template changes.
@@ -388,6 +403,13 @@ at a dedicated volume (`storage.spool.sizeLimit` or `storage.spool.persistence`)
 With `oci`, `storage.stagingPath` is mandatory and must be persistent (`storage.staging.persistence`),
 because relayed uploads and the relay signing key live there; with several replicas it needs
 `ReadWriteMany`.
+
+`osvMirror.enabled` turns on the local OSV vulnerability mirror (`baseUrl`, `ecosystems`, `interval`,
+`maxArchiveBytes`). It runs in the worker role, so with `worker.enabled` only the worker Deployment gets
+its settings and volume. An archive can reach `maxArchiveBytes` (2 GiB by default) and is unpacked on
+disk: set `osvMirror.tempDir.path` to mount a dedicated volume (`tempDir.sizeLimit`, or
+`tempDir.persistence`) instead of using `/tmp`, and size it above `maxArchiveBytes`. With several pods a
+persistent volume needs `ReadWriteMany`.
 
 `storage.credentials.existingSecret` is loaded with `envFrom`; its keys are the
 environment variable names (`STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY`, …).

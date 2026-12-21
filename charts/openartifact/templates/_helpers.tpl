@@ -249,6 +249,11 @@ service:
 {{- if or (eq .Values.storage.type "filesystem") (eq .Values.storage.type "") }}true{{ end }}
 {{- end }}
 
+{{/* True for a Deployment that runs the background workers (the OSV mirror among them): every role but web. */}}
+{{- define "openartifact.runsOsvMirror" -}}
+{{- if ne (include "openartifact.role" .) "web" }}true{{ end }}
+{{- end }}
+
 {{/* True when a mounted volume (blobs, backups, scanner cache or docker uploads) cannot be shared between pods. */}}
 {{- define "openartifact.singleWriterVolume" -}}
 {{- if and (include "openartifact.filesystemStorage" .) .Values.persistence.enabled (not (has "ReadWriteMany" .Values.persistence.accessModes)) }}true
@@ -256,6 +261,7 @@ service:
 {{- else if and .Values.scanners.cache.persistence.enabled (not (has "ReadWriteMany" .Values.scanners.cache.persistence.accessModes)) }}true
 {{- else if and .Values.dockerUploads.dir .Values.dockerUploads.persistence.enabled (not (has "ReadWriteMany" .Values.dockerUploads.persistence.accessModes)) }}true
 {{- else if and .Values.storage.spoolPath .Values.storage.spool.persistence.enabled (not (has "ReadWriteMany" .Values.storage.spool.persistence.accessModes)) }}true
+{{- else if and .Values.osvMirror.enabled .Values.osvMirror.tempDir.path .Values.osvMirror.tempDir.persistence.enabled (not (has "ReadWriteMany" .Values.osvMirror.tempDir.persistence.accessModes)) }}true
 {{- else if and .Values.storage.stagingPath .Values.storage.staging.persistence.enabled (not (has "ReadWriteMany" .Values.storage.staging.persistence.accessModes)) }}true
 {{- end }}
 {{- end }}
@@ -295,7 +301,7 @@ telemetry.frontend.endpoint, else the sidecar on localhost, else empty (the app 
 {{- fail "filesystem storage with more than one replica needs persistence.enabled=true and a ReadWriteMany volume, or an object storage backend" }}
 {{- end }}
 {{- if and $multi (include "openartifact.singleWriterVolume" .) }}
-{{- fail "more than one pod (replicas, or worker.enabled) needs ReadWriteMany in the accessModes of every enabled persistence volume (persistence, backups.persistence, scanners.cache.persistence, dockerUploads.persistence, storage.spool.persistence, storage.staging.persistence), or an object storage backend (and emptyDir for the others)" }}
+{{- fail "more than one pod (replicas, or worker.enabled) needs ReadWriteMany in the accessModes of every enabled persistence volume (persistence, backups.persistence, scanners.cache.persistence, dockerUploads.persistence, storage.spool.persistence, storage.staging.persistence, osvMirror.tempDir.persistence), or an object storage backend (and emptyDir for the others)" }}
 {{- end }}
 {{- if not (has .Values.config.role (list "all" "web" "worker")) }}
 {{- fail "config.role must be all, web or worker" }}
@@ -332,6 +338,12 @@ telemetry.frontend.endpoint, else the sidecar on localhost, else empty (the app 
 {{- end }}
 {{- if and .Values.storage.spool.persistence.enabled (not .Values.storage.spoolPath) }}
 {{- fail "storage.spool.persistence.enabled requires storage.spoolPath" }}
+{{- end }}
+{{- if and .Values.osvMirror.tempDir.persistence.enabled (not .Values.osvMirror.tempDir.path) }}
+{{- fail "osvMirror.tempDir.persistence.enabled requires osvMirror.tempDir.path" }}
+{{- end }}
+{{- if and .Values.osvMirror.tempDir.path (not .Values.osvMirror.enabled) }}
+{{- fail "osvMirror.tempDir.path requires osvMirror.enabled=true" }}
 {{- end }}
 {{- if and .Values.secrets.existingSecret .Values.database.external.password (not .Values.cnpg.enabled) }}
 {{- fail "database.external.password is stored in the chart-managed Secret; with secrets.existingSecret put DB_PASSWORD there or use database.external.existingSecret" }}

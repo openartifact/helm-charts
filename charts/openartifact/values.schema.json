@@ -167,6 +167,26 @@
         "extraSpec": { "type": "object" }
       }
     },
+    "osvMirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "baseUrl": { "type": "string", "pattern": "^(|https?://.+)$" },
+        "ecosystems": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "interval": { "type": "string" },
+        "maxArchiveBytes": { "type": "integer", "minimum": 0 },
+        "tempDir": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string", "pattern": "^(|/.+)$" },
+            "sizeLimit": { "type": "string" },
+            "persistence": { "$ref": "#/definitions/volume" }
+          }
+        }
+      }
+    },
     "storage": {
       "type": "object",
       "additionalProperties": false,

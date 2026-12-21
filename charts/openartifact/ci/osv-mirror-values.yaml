@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: The OpenArtifact Authors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Local OSV mirror with its own emptyDir volume. A single Deployment (no worker split), because the
+# split needs ReadWriteMany, which kind's local-path provisioner cannot bind.
+baseUrl: http://openartifact.local
+cnpg:
+  enabled: true
+  storage:
+    size: 1Gi
+osvMirror:
+  enabled: true
+  ecosystems:
+    - npm
+    - PyPI
+  interval: 12h
+  maxArchiveBytes: 4294967296
+  tempDir:
+    path: /var/lib/osv-mirror
+    sizeLimit: 8Gi

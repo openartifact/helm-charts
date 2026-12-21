@@ -248,9 +248,9 @@ telemetry:
     image:
       registry: docker.io
       repository: otel/opentelemetry-collector-contrib
-      tag: 0.165.0
+      tag: 0.167.0
       # -- Image digest (sha256:...) of the multi-arch index for `tag`; takes precedence over the tag when set.
-      digest: sha256:e40d61f10c9a617cca1ffd1be4d7e2b3a4b0f0001798ff07e58cabe82e618cea
+      digest: sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
       pullPolicy: IfNotPresent
     resources:
       requests:
@@ -377,6 +377,36 @@ cnpg:
   enablePodMonitor: false
   # -- Extra fields merged into the Cluster spec (backup, affinity, postgresql parameters, ...).
   extraSpec: {}
+
+# Local OSV vulnerability mirror (OpenArtifact 0.15 or newer): the background worker downloads
+# the OSV ecosystem archives and serves scans from PostgreSQL. It runs in the pods with the
+# worker role: the `<fullname>-worker` Deployment with worker.enabled, else the single Deployment.
+# An archive can be up to maxArchiveBytes (default 2 GiB) and is unpacked on disk, so give
+# tempDir.path a dedicated volume instead of /tmp (size it to at least maxArchiveBytes).
+osvMirror:
+  # -- Enable the mirror (OPENARTIFACT_OSV_MIRROR_ENABLED).
+  enabled: false
+  # -- OSV archive base URL. Empty = the server default (https://osv-vulnerabilities.storage.googleapis.com).
+  baseUrl: ""
+  # -- Ecosystems to mirror, e.g. [npm, PyPI, Maven]. Empty = the server default.
+  ecosystems: []
+  # -- Refresh interval, a Go duration such as 6h. Empty = the server default.
+  interval: ""
+  # -- Largest archive the mirror downloads, in bytes. 0 = the server default (2 GiB).
+  maxArchiveBytes: 0
+  tempDir:
+    # -- Directory for the archive download and unpacking (OPENARTIFACT_OSV_MIRROR_TEMP_DIR).
+    # Empty = the system temp dir (/tmp). When set, it is mounted from the `osv-mirror` volume.
+    path: ""
+    # -- Size limit of the emptyDir backing path; ignored with persistence.enabled.
+    sizeLimit: ""
+    persistence:
+      enabled: false
+      existingClaim: ""
+      storageClass: ""
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
 
 storage:
   # -- Blob backend: filesystem | s3 | garage | seaweedfs | gcs | azure | oci | github-actions.
