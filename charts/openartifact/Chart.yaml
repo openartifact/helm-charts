@@ -7,11 +7,11 @@ name: openartifact
 description: >-
   Self-hosted artifact repository for many package formats: Maven, npm, PyPI,
   Docker/OCI, Hugging Face, Helm, Debian, RPM, Go, Cargo, NuGet, RubyGems, Conda, Conan, Ivy,
-  sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods, Pub, CRAN, Git LFS, Eclipse p2
-  and raw.
+  sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods, Pub, CRAN, Git LFS, Eclipse p2,
+  Void Linux (xbps) and raw.
 type: application
-version: 0.26.0
-appVersion: "0.30.0"
+version: 0.27.0
+appVersion: "0.32.0"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/openartifact/openartifact
 icon: https://raw.githubusercontent.com/openartifact/openartifact/main/docs/assets/logo.png
@@ -32,19 +32,19 @@ annotations:
   artifacthub.io/license: AGPL-3.0-or-later
   artifacthub.io/changes: |
     - kind: added
-      description: osvMirror values for the local OSV mirror (enabled, baseUrl, ecosystems, interval, maxArchiveBytes) and a dedicated tempDir volume (emptyDir with sizeLimit, or a PVC), mounted in the pods that run the workers.
-    - kind: added
-      description: Default image OpenArtifact 0.30.0 (includes 0.29.0), with selective forward-proxy routing (OPENARTIFACT_PROXY_UPSTREAM_PROXY_HOSTS), Maven dependents, per-version download counts, image scans and SBOMs on the version page, permission target editing in the UI, serving under a path prefix and metadata-only Maven findings.
-    - kind: changed
-      description: OpenArtifact 0.30.0 must not run beside an older version. Scale the release to zero and wait for its pods to go before upgrading. Migrations 035 to 041 run on start; additive.
+      description: Default image OpenArtifact 0.32.0 (includes 0.31.0), with Void Linux (xbps) repositories, OIDC sign-in without a client secret (private_key_jwt or federated assertions), SSO group and permission mappings in the UI, a forward proxy setting per proxy repository, emptying the whole trash and configurable group metadata timeouts.
+    - kind: fixed
+      description: OpenArtifact 0.32.0 writes the recovery journal records of Docker rows that earlier versions skipped, and adds a new distribution to a Debian group without regenerating the others.
     - kind: security
-      description: OpenArtifact 0.30.0 is built with Go 1.27.5 and golang.org/x/net 0.65.0, and the Collector sidecar moves to otel/opentelemetry-collector-contrib 0.167.0 (digest-pinned), fixing CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053 in the default images.
+      description: Composer curation rules match every spelling of a version, so a blocked version can no longer be installed under an equivalent spelling (GHSA-68j2-445p-g6j5, fixed in OpenArtifact 0.31.0).
+    - kind: changed
+      description: Migrations 042 to 047 run on start. Chart templates and values unchanged.
   artifacthub.io/signKey: |
     fingerprint: 2CB218184F573BAAFC532E84D4DE9B5D6FDD2ACD
     url: https://openartifact.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/images: |
     - name: openartifact
-      image: ghcr.io/openartifact/openartifact:0.30.0
+      image: ghcr.io/openartifact/openartifact:0.32.0
       platforms:
         - linux/amd64
         - linux/arm64

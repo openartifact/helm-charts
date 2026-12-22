@@ -44,6 +44,18 @@ Schema migrations run at startup under a Postgres advisory lock
 waits up to `database.connectTimeout` (default `60s`) for the database at startup;
 `database.waitForDatabase=false` makes it fail at once.
 
+## Upgrading to 0.27.0 (OpenArtifact 0.32.0)
+
+- Coming from chart 0.25.0 or older, follow [Upgrading to 0.26.0](#upgrading-to-0260-openartifact-0300)
+  too: scale the release to zero before `helm upgrade`.
+- Migrations 042 to 047 run on start and wait at most 10 s for a lock. If one times out, the pod
+  stops with `migration failed` and Kubernetes starts it again.
+- Switch an SSO provider to `private_key_jwt` or `federated` only when every pod runs 0.32.0:
+  older versions ignore the setting and sign-in through that provider fails.
+- Chart templates and values are unchanged.
+  See the upgrade notes for [0.31.0](https://github.com/openartifact/openartifact/blob/v0.32.0/docs/getting-started/upgrading.md#0310)
+  and [0.32.0](https://github.com/openartifact/openartifact/blob/v0.32.0/docs/getting-started/upgrading.md#0320).
+
 ## Upgrading to 0.26.0 (OpenArtifact 0.30.0)
 
 - Do not let an old pod run beside a new one: an old process can spoil scan results. Scale the
