@@ -44,6 +44,19 @@ Schema migrations run at startup under a Postgres advisory lock
 waits up to `database.connectTimeout` (default `60s`) for the database at startup;
 `database.waitForDatabase=false` makes it fail at once.
 
+## Upgrading to 0.28.0 (OpenArtifact 0.33.0)
+
+- Coming from chart 0.25.0 or older, follow [Upgrading to 0.26.0](#upgrading-to-0260-openartifact-0300)
+  too: scale the release to zero before `helm upgrade`.
+- Migrations 048 to 052 run on start. If one times out waiting for a lock, the pod stops with
+  `migration failed` and Kubernetes starts it again.
+- Use the new repository, tier policy and Dependency-Track settings only when every pod runs 0.33.0:
+  older versions ignore them.
+- `OPENARTIFACT_IMAGE_SCANNERS` (through `extraEnv`) chooses the scanners of the automatic image
+  scan; the default stays `osv`.
+- Chart templates and values are unchanged.
+  See the [upgrade notes](https://github.com/openartifact/openartifact/blob/v0.33.0/docs/getting-started/upgrading.md#0330).
+
 ## Upgrading to 0.27.0 (OpenArtifact 0.32.0)
 
 - Coming from chart 0.25.0 or older, follow [Upgrading to 0.26.0](#upgrading-to-0260-openartifact-0300)
