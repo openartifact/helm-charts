@@ -4,6 +4,60 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: Default image OpenArtifact 0.33.0, with several upstreams in one raw proxy, a login challenge for groups with private members, Docker garbage collection in the UI and CLI, tier policies by repository type, Dependency-Track push filters, a filter for findings of untagged images and a choice of scanners for the automatic image scan.
+        - kind: changed
+          description: With curation on, the maven-metadata.xml of a Maven proxy leaves blocked versions out. A vulnerability scan of an ecosystem no requested scanner supports is refused with 400.
+        - kind: fixed
+          description: OpenArtifact 0.33.0 pushes container images to Dependency-Track with the components of their SBOM and keeps the epoch of deb packages in image scans.
+        - kind: changed
+          description: Migrations 048 to 052 run on start. Chart templates and values unchanged.
+      artifacthub.io/images: |
+        - name: openartifact
+          image: ghcr.io/openartifact/openartifact:0.33.0
+          platforms:
+            - linux/amd64
+            - linux/arm64
+        - name: otel-collector
+          image: otel/opentelemetry-collector-contrib:0.167.0
+          platforms:
+            - linux/amd64
+            - linux/arm64
+      artifacthub.io/license: AGPL-3.0-or-later
+      artifacthub.io/signKey: |
+        fingerprint: 2CB218184F573BAAFC532E84D4DE9B5D6FDD2ACD
+        url: https://openartifact.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 0.33.0
+    created: "2026-12-28T16:05:52.247890868Z"
+    description: 'Self-hosted artifact repository for many package formats: Maven,
+      npm, PyPI, Docker/OCI, Hugging Face, Helm, Debian, RPM, Go, Cargo, NuGet, RubyGems,
+      Conda, Conan, Ivy, sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods,
+      Pub, CRAN, Git LFS, Eclipse p2, Void Linux (xbps) and raw.'
+    digest: cac212aea66501fe3bf00621e761524c2218d9ebda6a36a153cd2180616683ac
+    home: https://github.com/openartifact/openartifact
+    icon: https://raw.githubusercontent.com/openartifact/openartifact/main/docs/assets/logo.png
+    keywords:
+    - artifact-repository
+    - maven
+    - npm
+    - pypi
+    - oci
+    - registry
+    kubeVersion: '>=1.29.0-0'
+    maintainers:
+    - name: The OpenArtifact Authors
+      url: https://github.com/openartifact
+    name: openartifact
+    sources:
+    - https://github.com/openartifact/openartifact
+    - https://github.com/openartifact/helm-charts
+    type: application
+    urls:
+    - https://github.com/openartifact/helm-charts/releases/download/openartifact-0.28.0/openartifact-0.28.0.tgz
+    version: 0.28.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Default image OpenArtifact 0.32.0 (includes 0.31.0), with Void Linux (xbps) repositories, OIDC sign-in without a client secret (private_key_jwt or federated assertions), SSO group and permission mappings in the UI, a forward proxy setting per proxy repository, emptying the whole trash and configurable group metadata timeouts.
         - kind: fixed
           description: OpenArtifact 0.32.0 writes the recovery journal records of Docker rows that earlier versions skipped, and adds a new distribution to a Debian group without regenerating the others.
@@ -1997,4 +2051,4 @@ entries:
     urls:
     - https://github.com/openartifact/helm-charts/releases/download/openartifact-0.1.0/openartifact-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-22T22:53:22.937588234Z"
+generated: "2026-12-28T16:05:52.248220879Z"
