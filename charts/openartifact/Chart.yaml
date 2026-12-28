@@ -10,8 +10,8 @@ description: >-
   sbt, Terraform, Alpine, Arch, Nix, Ansible, Swift, CocoaPods, Pub, CRAN, Git LFS, Eclipse p2,
   Void Linux (xbps) and raw.
 type: application
-version: 0.27.0
-appVersion: "0.32.0"
+version: 0.28.0
+appVersion: "0.33.0"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/openartifact/openartifact
 icon: https://raw.githubusercontent.com/openartifact/openartifact/main/docs/assets/logo.png
@@ -32,19 +32,19 @@ annotations:
   artifacthub.io/license: AGPL-3.0-or-later
   artifacthub.io/changes: |
     - kind: added
-      description: Default image OpenArtifact 0.32.0 (includes 0.31.0), with Void Linux (xbps) repositories, OIDC sign-in without a client secret (private_key_jwt or federated assertions), SSO group and permission mappings in the UI, a forward proxy setting per proxy repository, emptying the whole trash and configurable group metadata timeouts.
-    - kind: fixed
-      description: OpenArtifact 0.32.0 writes the recovery journal records of Docker rows that earlier versions skipped, and adds a new distribution to a Debian group without regenerating the others.
-    - kind: security
-      description: Composer curation rules match every spelling of a version, so a blocked version can no longer be installed under an equivalent spelling (GHSA-68j2-445p-g6j5, fixed in OpenArtifact 0.31.0).
+      description: Default image OpenArtifact 0.33.0, with several upstreams in one raw proxy, a login challenge for groups with private members, Docker garbage collection in the UI and CLI, tier policies by repository type, Dependency-Track push filters, a filter for findings of untagged images and a choice of scanners for the automatic image scan.
     - kind: changed
-      description: Migrations 042 to 047 run on start. Chart templates and values unchanged.
+      description: With curation on, the maven-metadata.xml of a Maven proxy leaves blocked versions out. A vulnerability scan of an ecosystem no requested scanner supports is refused with 400.
+    - kind: fixed
+      description: OpenArtifact 0.33.0 pushes container images to Dependency-Track with the components of their SBOM and keeps the epoch of deb packages in image scans.
+    - kind: changed
+      description: Migrations 048 to 052 run on start. Chart templates and values unchanged.
   artifacthub.io/signKey: |
     fingerprint: 2CB218184F573BAAFC532E84D4DE9B5D6FDD2ACD
     url: https://openartifact.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/images: |
     - name: openartifact
-      image: ghcr.io/openartifact/openartifact:0.32.0
+      image: ghcr.io/openartifact/openartifact:0.33.0
       platforms:
         - linux/amd64
         - linux/arm64
